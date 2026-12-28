@@ -1,0 +1,15 @@
+{
+  "name": "reel-idea-desk",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A creator's reel idea desk: an AI Connect chat that finds reel ideas from a small library served by its own MCP server.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

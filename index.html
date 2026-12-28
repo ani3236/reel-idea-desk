@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  A creator's reel idea desk with no build step. One script tag from jsDelivr defines <aiconnect-chat>, and the chat
+  reads the idea library from the MCP server that server.mjs runs at /api/mcp. The visitor's own AI account answers,
+  through AI Wallet or a sign in to OpenRouter.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reel Idea Desk, an AI Connect chat for creators</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body {
+        margin: 0;
+        background: var(--aic-ground);
+        color: var(--aic-ink);
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        display: grid;
+        gap: 20px;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 32px 20px 80px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.02em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--aic-muted);
+        font-size: 17px;
+        line-height: 1.5;
+      }
+
+      .frame-notice {
+        padding: 12px 16px;
+        border: 1px solid var(--aic-border);
+        border-radius: 12px;
+      }
+
+      .frame-notice[hidden] {
+        display: none;
+      }
+
+      aiconnect-chat {
+        --aic-inline-height: 640px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Stuck on what to post this week?</h1>
+      <p>Tell the chat your niche and the kind of reel you like to shoot. It picks ideas from this desk's library with
+        its MCP tool, gives you the hook, the shots and why it works, and answers on your own AI account.</p>
+      <p class="frame-notice" hidden>
+        AI Wallet works on top level pages. Open this preview in its own tab to answer with the wallet, or sign in
+        to OpenRouter from the chat.
+      </p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" heading="Reel idea desk" credit
+        system="You help creators plan reels. Search the idea library before each suggestion and suggest only ideas it returns. For each idea give the hook, the shots and why it works, in short lines. Answer in the visitor's language, Hinglish included."
+        suggestions='["Travel reel ideas for this weekend", "A beauty reel I can shoot at home", "Kuch fashion carousel ideas do"]'
+        tool-labels='{"find_reel_ideas": "Looking through the idea library"}'></aiconnect-chat>
+    </main>
+    <script>
+      // In an editor's preview frame, such as StackBlitz's, the page says how to reach AI Wallet.
+      if (window.top !== window) {
+        document.querySelector('.frame-notice').hidden = false;
+      }
+    </script>
+  </body>
+</html>
